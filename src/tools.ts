@@ -494,6 +494,27 @@ export function createToolDefinitions() {
         required: ["selector"],
       },
     },
+    {
+      name: "playwright_start_recording",
+      description: "Start a viewport-only video recording of the browser. Captures only the tab's rendered area (not the desktop or other windows). Recording continues through any tool actions until playwright_stop_recording is called. Preserves login/cookies across the context swap.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          outputPath: { type: "string", description: "Absolute file path where the .webm recording should be saved (e.g. /tmp/ticket-301/bug1-after.webm)" },
+          width: { type: "number", description: "Viewport width in pixels (default: 1440)" },
+          height: { type: "number", description: "Viewport height in pixels (default: 900)" },
+        },
+        required: ["outputPath"],
+      },
+    },
+    {
+      name: "playwright_stop_recording",
+      description: "Stop the active video recording, flush the file to the outputPath given to playwright_start_recording, and restore a normal (non-recording) browser context. Login state is preserved.",
+      inputSchema: {
+        type: "object",
+        properties: {},
+      },
+    },
   ] as const satisfies Tool[];
 }
 
@@ -521,7 +542,9 @@ export const BROWSER_TOOLS = [
   "playwright_drag",
   "playwright_press_key",
   "playwright_save_as_pdf",
-  "playwright_click_and_switch_tab"
+  "playwright_click_and_switch_tab",
+  "playwright_start_recording",
+  "playwright_stop_recording"
 ];
 
 // API Request tools for conditional launch

@@ -46,6 +46,7 @@ import { GoBackTool, GoForwardTool } from './tools/browser/navigation.js';
 import { DragTool, PressKeyTool } from './tools/browser/interaction.js';
 import { SaveAsPdfTool } from './tools/browser/output.js';
 import { ClickAndSwitchTabTool } from './tools/browser/interaction.js';
+import { StartRecordingTool, StopRecordingTool } from './tools/browser/recording.js';
 
 // Global state
 let browser: Browser | undefined;
@@ -162,6 +163,8 @@ let dragTool: DragTool;
 let pressKeyTool: PressKeyTool;
 let saveAsPdfTool: SaveAsPdfTool;
 let clickAndSwitchTabTool: ClickAndSwitchTabTool;
+let startRecordingTool: StartRecordingTool;
+let stopRecordingTool: StopRecordingTool;
 
 
 interface BrowserSettings {
@@ -505,6 +508,8 @@ function initializeTools(server: any) {
   if (!pressKeyTool) pressKeyTool = new PressKeyTool(server);
   if (!saveAsPdfTool) saveAsPdfTool = new SaveAsPdfTool(server);
   if (!clickAndSwitchTabTool) clickAndSwitchTabTool = new ClickAndSwitchTabTool(server);
+  if (!startRecordingTool) startRecordingTool = new StartRecordingTool(server);
+  if (!stopRecordingTool) stopRecordingTool = new StopRecordingTool(server);
 }
 
 /**
@@ -711,7 +716,11 @@ export async function handleToolCall(
         return await saveAsPdfTool.execute(args, context);
       case "playwright_click_and_switch_tab":
         return await clickAndSwitchTabTool.execute(args, context);
-      
+      case "playwright_start_recording":
+        return await startRecordingTool.execute(args, context);
+      case "playwright_stop_recording":
+        return await stopRecordingTool.execute(args, context);
+
       default:
         return {
           content: [{
